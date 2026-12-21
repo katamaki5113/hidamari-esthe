@@ -9,7 +9,7 @@
 }
 *{box-sizing:border-box}
 /* ページ全体で1枚つながった背景(白ベースに、水色と暖色の光がやわらかく続く) */
-body{margin:0;font-family:"Zen Maru Gothic",sans-serif;color:var(--text);
+body{margin:0;font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;color:var(--text);
   background:
     radial-gradient(700px 520px at 0% 18%,rgba(238,220,210,.95),transparent 70%),
     radial-gradient(640px 520px at 100% 40%,rgba(222,224,228,.9),transparent 70%),
@@ -48,12 +48,13 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 .btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue);box-shadow:none}
 
 /* ① ファーストビュー */
-.hero{position:relative;height:500px;overflow:hidden}
+.hero{position:relative;height:calc(100vh - 57px);height:calc(100svh - 57px);min-height:480px;overflow:hidden}
 .slides,.slide{position:absolute;inset:0}
 .slide{border-radius:0;opacity:0;transition:opacity 1s}
 .slide.on{opacity:1}
-.hero::before{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(circle at 85% 12%,rgba(255,214,160,.85),transparent 45%),linear-gradient(transparent 25%,rgba(255,255,255,.96) 72%)}
-.hero-text{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:28px 24px;display:flex;flex-direction:column;gap:10px;max-width:640px}
+.hero-text{position:absolute;z-index:3;left:0;right:0;top:0;bottom:0;padding:28px 24px;display:flex;flex-direction:column;gap:10px;max-width:640px}
+.hero-text h1,.hero-text p,.hero-text .note{text-shadow:0 0 8px rgba(255,255,255,.9),0 0 16px rgba(255,255,255,.7)}
+.hero-text .btn{margin-top:auto}
 .hero h1{font-weight:400;font-size:28px;line-height:1.5;letter-spacing:.06em}
 .hero b{font-size:22px;color:var(--warm-text);font-weight:400}
 .en{font-size:13px;letter-spacing:.2em;color:var(--blue);text-align:center}
@@ -73,9 +74,9 @@ section.tint,section.worry{max-width:none;padding-left:max(24px,calc(50% - 456px
 .cards{display:flex;flex-direction:column;gap:12px}
 .cards li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:20px 16px;text-align:center;font-weight:400}
 /* 解決のメッセージ(背景は他と同じ、つながった背景) */
-.answer{text-align:center;padding:48px 24px}
+.answer{text-align:center;padding:120px 24px}
 .answer .big{font-size:24px;font-weight:400;line-height:1.7;margin:6px 0 14px;color:var(--blue)}
-.answer .sm{font-size:15px}
+.answer .sm{font-size:22px;line-height:1.7}
 
 /* 託児 */
 .wide{aspect-ratio:3/2;height:auto;width:100%;border-radius:24px}
@@ -131,7 +132,7 @@ footer{text-align:center;font-size:12px;color:#7a746d;padding:24px 16px 110px}
 
 /* PC(768px以上) */
 @media(min-width:768px){
-  .hero{height:600px}.hero-text{padding:48px calc(50% - 456px);max-width:none}.hero h1{font-size:40px}
+  .hero-text{padding:48px calc(50% - 456px);max-width:none}.hero h1{font-size:40px}
   .cards,.voices{flex-direction:row}.cards li{flex:1}.voices figure{flex:1;flex-direction:column;text-align:center}
   .menus{flex-direction:row}.menus article{flex:1}
   .nav{display:flex;position:static;border:0;padding:0;gap:20px}.nav a{border:0;padding:0}.burger{display:none}
@@ -163,15 +164,9 @@ footer{text-align:center;font-size:12px;color:#7a746d;padding:24px 16px 110px}
 .btn{transition:transform .3s,box-shadow .3s,filter .3s}
 .btn:hover,.btn:focus-visible{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 8px 22px rgba(214,176,130,.6)}
 .btn.ghost:hover,.btn.ghost:focus-visible{background:var(--blue-light);filter:none;box-shadow:0 6px 16px rgba(122,106,90,.15)}
-
-/* 一番最後の予約ボタン:ふだんはやさしい光がゆっくり強弱、マウスを合わせると光が広がる */
-.reserve a{transition:transform .3s,box-shadow .4s,background .3s;animation:softglow 3.2s ease-in-out infinite}
-.reserve a:hover,.reserve a:focus-visible{animation:none;transform:translateY(-2px);background:#fff8ee;box-shadow:0 0 0 10px rgba(243,226,199,.28),0 0 38px rgba(243,226,199,.9)}
-@keyframes softglow{
-  0%,100%{box-shadow:0 0 0 0 rgba(243,226,199,0),0 0 14px rgba(243,226,199,.35)}
-  50%{box-shadow:0 0 0 8px rgba(243,226,199,.14),0 0 30px rgba(243,226,199,.75)}
-}
-@media(prefers-reduced-motion:reduce){.reserve a{animation:none}.btn,.reserve a{transition:none}}
+/* 一番最後の予約ボタン:色が少し変わって、ほんの少し浮く */
+.reserve a{transition:transform .3s,box-shadow .3s,filter .3s}
+.reserve a:hover,.reserve a:focus-visible{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 8px 22px rgba(214,176,130,.6)}
 
 .reserve small{font-size:13px;line-height:1.8;color:rgba(255,255,255,.92)}
 
@@ -188,9 +183,303 @@ footer{text-align:center;font-size:12px;color:#7a746d;padding:24px 16px 110px}
   .fab{width:64px;height:64px;right:12px;bottom:12px;font-size:16px;box-shadow:0 0 0 4px rgba(243,226,199,.55),0 4px 14px rgba(255,190,120,.6)}
   .fab small{font-size:10px}
 }
-/* 今見ているメニューの文字の下に線(スマホ・PC共通) */
-.nav a.current{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:var(--blue)}
+/* ===== トップ写真:3枚の色味をそろえる ===== */
+.slide img{filter:saturate(.85) sepia(.15) brightness(1.03) contrast(.95)}
+.slides::after{content:"";position:absolute;inset:0;z-index:2;background:rgba(243,226,199,.18);pointer-events:none}
+h1,h2,h3,.logo,.answer .big{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-weight:400}
+/* ===== 「自分を大切にして」:文章を真ん中に、写真を左上と右下に ===== */
+.answer{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px;max-width:960px;margin:0 auto;padding:80px 24px}
+.a-text{grid-column:1/-1;order:-1;padding:24px 0 16px}
+.a-photo{aspect-ratio:4/5;min-height:0;border-radius:20px}
+.a-right{margin-top:40px}
+.answer .big{font-size:30px;font-weight:600;line-height:1.7;letter-spacing:.08em}
+
 @media(min-width:768px){
-  .nav a.current{text-decoration:none}
-  .nav a.current::after{transform:scaleX(1)}
+  .answer{display:block;position:relative;padding:0 24px;min-height:980px}
+  .a-photo{position:absolute;margin:0}
+  .a-left{top:80px;left:max(24px,calc(50% - 456px));width:260px;aspect-ratio:4/5}
+  .a-right{bottom:80px;right:max(24px,calc(50% - 456px));width:380px;aspect-ratio:4/5}
+  .a-text{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:360px 0 440px}
+  .answer .big{font-size:36px}
+}
+/* ===== 「自分を大切にして」の写真:FVと同じ色味にそろえる ===== */
+.a-photo img{filter:saturate(.85) sepia(.15) brightness(1.03) contrast(.95)}
+.a-photo::before{content:"";position:absolute;inset:0;z-index:2;background:rgba(243,226,199,.18);pointer-events:none}
+/* ===== スマホ:文章を真ん中に、写真を左上(小)と右下(大)にずらして囲む ===== */
+@media(max-width:767px){
+  .answer{display:block;position:relative;padding:0 20px;min-height:760px}
+  .a-photo{position:absolute;margin:0}
+  .a-left{top:56px;left:28px;width:34%;aspect-ratio:4/5}
+.a-right{bottom:56px;right:28px;width:48%;aspect-ratio:4/5}
+  .a-text{position:relative;z-index:2;padding:280px 0 360px}
+  .answer .big{font-size:26px}
+}
+/* ===== 写真の色味をそろえる(トップ画以外) ===== */
+.sec .ph img,
+.answer .ph img {
+  filter: brightness(1.06) contrast(0.90) saturate(0.8) sepia(0.08);
+}
+/* ===== 「自分を大切にして」の写真:白いベール+スモーク ===== */
+.answer .a-photo {
+  overflow: hidden;
+}
+.answer .a-photo img {
+  filter: brightness(1.05) contrast(0.8) saturate(0.7);
+}
+.answer .a-photo::before {
+  background: rgba(240, 235, 232, 0.25);
+}
+/* ===== 「自分を大切にして」:余白を広くとるレイアウト(PC) ===== */
+@media (min-width: 1000px) {
+  .answer {
+    min-height: 1300px;
+    max-width: none;
+  }
+  .a-left {
+    top: 120px;
+    left: 8%;
+    width: 300px;
+  }
+  .a-right {
+    bottom: 120px;
+    right: 8%;
+    width: 400px;
+  }
+  .a-text {
+    max-width: 460px;
+    padding: 240px 0 0;
+  }
+  /* 文字の間隔 */
+  .answer .a-text p {
+    line-height: 2.2;
+  }
+  .answer .a-text p:first-child {
+    margin-bottom: 40px;
+  }
+  .answer .big {
+    line-height: 1.9;
+    margin: 0 0 56px;
+  }
+}
+/* ===== タブレット(768〜999px):余白を広くとるレイアウト ===== */
+@media (min-width: 768px) and (max-width: 999px) {
+  .answer {
+    min-height: 1150px;
+  }
+  .a-left {
+    top: 100px;
+    left: 5%;
+    width: 24%;
+  }
+  .a-right {
+    bottom: 100px;
+    right: 5%;
+    width: 34%;
+  }
+  .a-text {
+    max-width: 360px;
+    padding: 340px 0 0;
+  }
+  .answer .a-text p {
+    line-height: 2.1;
+  }
+  .answer .a-text p:first-child {
+    margin-bottom: 32px;
+  }
+  .answer .big {
+    line-height: 1.9;
+    margin: 0 0 48px;
+  }
+}
+
+/* ===== スマホ(767px以下):余白を広くとるレイアウト ===== */
+@media (max-width: 767px) {
+  .answer {
+    min-height: 920px;
+  }
+  .a-left {
+    top: 40px;
+    left: 24px;
+    width: 34%;
+  }
+  .a-right {
+    bottom: 40px;
+    right: 24px;
+    width: 48%;
+  }
+  .a-text {
+    padding: 270px 0 0;
+  }
+  .answer .a-text p {
+    line-height: 2.1;
+  }
+  .answer .a-text p:first-child {
+    margin-bottom: 28px;
+  }
+  .answer .big {
+    font-size: 24px;
+    line-height: 1.9;
+    margin: 0 0 40px;
+  }
+}
+@media (min-width: 1000px) {
+  /* ……今までのコードはそのまま…… */
+
+  /* ここから追加:文字の大きさ(PCのみ) */
+  .answer .a-text p:first-child { font-size: 18px; }  /* がんばるママにこそ、ひとりの時間を。 */
+  .answer .a-text .big { font-size: 38px; }           /* 自分を大切にして、いいんです。 */
+  .answer .a-text .sm { font-size: 16px; }            /* お子さまは、保育士がいる〜 */
+}
+/* ===== タブレット(768〜999px):折り返しと写真との重なりを直す ===== */
+@media (min-width: 768px) and (max-width: 999px) {
+  .answer { min-height: 0; }
+  .a-text { max-width: 540px; padding: 340px 0 500px; }
+  .answer .a-text .big { font-size: 32px; white-space: nowrap; }
+  .answer .a-text .sm { font-size: 15px; }
+}
+/* ===== スマホ(767px以下) ===== */
+@media (max-width: 767px) {
+  .answer { min-height: 0; }
+  .a-left { width: 30%; }
+  .a-right { width: 40%; }
+  .a-text { padding: 250px 0 260px; }
+  .answer .a-text .big {
+    font-size: clamp(18px, 6vw, 26px);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .answer .a-text .sm { font-size: 14px; }
+}
+/* ===== 大きな言葉の行間を、文字の1.5倍に ===== */
+.answer .a-text .big {
+  line-height: 1.5;
+}
+/* ===== 上の一文・下の補足の行間も、文字の1.5倍に ===== */
+.answer .a-text p:first-child,
+.answer .a-text .sm {
+  line-height: 1.5;
+}
+/* ===== 託児:一覧(左)+小さな写真(右) ===== */
+.scroller { margin: 24px 0; }
+.kids-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 32px;
+  align-items: center;
+}
+.kids-photo .wide { border-radius: 20px; }
+.kids-photo .note { margin: 8px 0 0; }
+
+@media (max-width: 767px) {
+  .kids-info { grid-template-columns: 1fr; gap: 16px; }
+  .kids-photo { max-width: 240px; margin: 0 auto; }
+}/* タブレット・PCだけ、託児の説明文を大きく */
+@media (min-width: 768px) {
+  .kids-lead {
+    font-size: 1.5em;
+  }
+}
+@media (min-width: 768px) and (max-width: 999px) {
+  .answer .a-text {
+    position: relative;
+    z-index: 2;
+    padding: 0 24px;
+    margin-top: 380px;
+    margin-bottom: 120px;
+  }
+}
+/* ご来店の流れ:間隔を空けて、各項目を白いカードにする */
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;           /* 項目と項目の間隔 */
+  padding: 0;
+  list-style: none;
+}
+
+.flow li {
+  background: #fff;    /* 白い四角 */
+  border-radius: 16px; /* 角の丸み */
+  padding: 20px;       /* 四角の内側の余白 */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06); /* 薄い影 */
+}
+/* ===== スマホ(767px以下):トップの予約ボタンを少し細くして、右下の丸い予約ボタンと重ならないように ===== */
+@media (max-width: 767px) {
+  .hero-text .btn {
+    margin-right: 60px;
+  }
+}
+/* 16 Pro Maxなど大きめのスマホだけ調整 */
+  .answer .a-text .sm {
+    translate: 0 -24px; /* 説明文だけ上へ */
+  }
+  /* ===== タブレット:写真→文字→写真を斜めに配置 ===== */
+@media (min-width: 768px) and (max-width: 1440px) {
+  section.answer {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;                 /* 写真と文字の間隔 */
+    height: auto;
+    min-height: 0;
+    padding: 60px 6%;
+  }
+
+  section.answer > .a-photo,
+  section.answer > .a-text {
+    position: static;          /* 重ねる配置を解除 */
+    transform: none;
+    translate: none;
+    margin: 0;
+  }
+
+  section.answer > .a-photo {
+    order: 1;
+    align-self: flex-start;    /* 左上 */
+    width: 34%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  section.answer > .a-text {
+    order: 2;
+    align-self: center;        /* 中央 */
+    width: 100%;
+    text-align: center;
+  }
+
+  section.answer > .a-photo.a-right {
+    order: 3;
+    align-self: flex-end;      /* 右下 */
+  }
+
+  section.answer .a-text .sm {
+    translate: none;
+  }
+
+  section.answer .a-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+/* ===== 写真が枠から飛び出すのを直す ===== */
+@media (min-width: 768px) and (max-width: 1440px) {
+  section.answer > .a-photo {
+    position: relative !important;
+    inset: auto !important;          /* 元の位置指定を解除 */
+    flex: none;
+    width: 34% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;                /* はみ出しを隠す */
+    border-radius: 16px;
+  }
+
+  section.answer > .a-photo img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+  }
 }
