@@ -561,3 +561,6 @@ h1,h2,h3,.logo,.answer .big{font-family:"Shippori Mincho","Hiragino Mincho ProN"
 @media (min-width: 768px) {
   .hero-text { padding-left: max(32px, calc(50% - 400px)); }
 }
+@media (min-width: 768px) and (max-width: 899px) {
+  section.answer > .a-photo { width: 19% !important; }
+}
