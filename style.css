@@ -83,7 +83,6 @@ section.tint,section.worry{max-width:none;padding-left:max(24px,calc(50% - 456px
 .info div{display:flex;gap:16px;padding:12px 0;border-bottom:1px dotted #d8ccbc}
 .info dt{flex:0 0 56px;font-weight:400;color:var(--blue)}
 .info dd{margin:0;font-size:17px}
-.scroller{display:flex;gap:12px;overflow-x:auto}
 .scroller .ph{flex:0 0 260px;height:180px}
 
 /* メニュー */
@@ -97,7 +96,7 @@ section.tint,section.worry{max-width:none;padding-left:max(24px,calc(50% - 456px
 .warn{border:2px solid var(--warm-text);background:#fff8ee;border-radius:14px;padding:14px 16px;font-weight:400;font-size:15px}
 
 /* ご来店の流れ */
-.flow{display:flex;flex-direction:column;gap:22px;counter-reset:n}
+.flow{display:flex;flex-direction:column;gap:40px;counter-reset:n}
 .flow li{display:flex;gap:16px;align-items:center;position:relative;font-size:15px;line-height:1.7}
 .flow li:not(:last-child)::after{content:"";position:absolute;left:58px;bottom:-18px;width:10px;height:10px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg)}
 .flow .ph{flex:0 0 120px;height:92px;border-radius:12px;overflow:visible}
@@ -106,7 +105,6 @@ section.tint,section.worry{max-width:none;padding-left:max(24px,calc(50% - 456px
 .flow b{display:block;font-weight:400;font-size:17px}
 
 /* メッセージ */
-.staff{display:flex;justify-content:center;padding-bottom:24px;position:relative}
 .staff{display:flex;justify-content:center;padding-bottom:28px;position:relative}
 .staff .ph{width:200px;height:200px;border-radius:50%}
 .staff .ph img{border-radius:50%}
@@ -323,8 +321,6 @@ h1,h2,h3,.logo,.answer .big{font-family:"Shippori Mincho","Hiragino Mincho ProN"
   }
 }
 @media (min-width: 1000px) {
-  /* ……今までのコードはそのまま…… */
-
   /* ここから追加:文字の大きさ(PCのみ) */
   .answer .a-text p:first-child { font-size: 18px; }  /* がんばるママにこそ、ひとりの時間を。 */
   .answer .a-text .big { font-size: 38px; }           /* 自分を大切にして、いいんです。 */
@@ -389,13 +385,6 @@ h1,h2,h3,.logo,.answer .big{font-family:"Shippori Mincho","Hiragino Mincho ProN"
   }
 }
 /* ご来店の流れ:間隔を空けて、各項目を白いカードにする */
-.flow {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;           /* 項目と項目の間隔 */
-  padding: 0;
-  list-style: none;
-}
 
 .flow li {
   background: #fff;    /* 白い四角 */
@@ -482,4 +471,76 @@ h1,h2,h3,.logo,.answer .big{font-family:"Shippori Mincho","Hiragino Mincho ProN"
     height: 100% !important;
     object-fit: cover;
   }
+}
+/* ===== トップ写真3枚(3枚とも同じ表示) ===== */
+.slide { background: #f9f9f6; }
+.slide::after { content: none; }
+
+/* スマホ・縦向き:横を切らずに全体を見せる */
+.slide img {
+  top: auto;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-position: 50% 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 25%);
+  mask-image: linear-gradient(to bottom, transparent, #000 25%);
+}
+
+/* PC・タブレット(横向き):画面いっぱいに広げる */
+@media (min-width: 768px) and (orientation: landscape) {
+  .slide img {
+    height: 100%;
+    aspect-ratio: auto;
+    object-position: 50% 60%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* タブレット・PCの文字の位置 */
+@media (min-width: 768px) {
+  .hero-text { padding-left: max(32px, calc(50% - 456px)); }
+}
+
+/* ヘッダーの左右を空ける(タブレット・PC) */
+@media (min-width: 768px) {
+  .head {
+    padding-left: 3cm;
+    padding-right: 3cm;
+  }
+}
+/* ===== 写真を小さく、文字を上へ(768〜1440px) ===== */
+@media (min-width: 768px) and (max-width: 1440px) {
+  section.answer > .a-photo {
+    width: 22% !important;   /* 写真の大きさ(元は34%) */
+  }
+
+  section.answer > .a-text {
+    max-width: none;         /* 変な位置での改行を防ぐ */
+    padding: 0 24px;         /* 上の大きな余白をなくす */
+    margin-top: -20%;        /* 文字を左上の写真の横まで上げる */
+    margin-bottom: -40px;    /* 右下の写真も少し上へ */
+  }
+}
+/* ===== スマホ:トップ写真を中央にして、上下をぼかす ===== */
+@media (max-width: 767px) {
+  .slide img {
+    top: 50%;
+    bottom: auto;
+    translate: 0 -50%;   /* 上下の中央に置く */
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent);
+  }
+}
+/* スマホ専用の改行(PCでは改行しない) */
+.sp { display: none; }
+
+@media (max-width: 767px) {
+  .sp { display: inline; }
+
+  /* 最後の予約ボックス:1文ずつ1行にする */
+  .reserve h3 { font-size: 18px; white-space: nowrap; }
+  .reserve p  { font-size: 13px; white-space: nowrap; }
 }
